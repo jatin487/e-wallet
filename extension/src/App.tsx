@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Routes, Route, useNavigate, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Wallet, Settings, Copy, ArrowUpRight, ArrowDownLeft, Shield, ArrowRight, Loader2, Check, Lock, Eye, EyeOff, LogOut, AlertTriangle } from 'lucide-react'
+import { Wallet, Settings, Copy, ArrowUpRight, ArrowDownLeft, Shield, ArrowRight, Loader2, Check, Lock, LogOut, AlertTriangle } from 'lucide-react'
 import { signInWithGoogle } from './firebase'
 import { ethers } from 'ethers'
 import LandingPage from './pages/LandingPage'
@@ -211,12 +211,12 @@ function Dashboard({ user, wallet }: { user: any, wallet: WalletState }) {
         </button>
       </div>
 
-      {showSendModal && <SendModal wallet={wallet} close={() => setShowSendModal(false)} />}
+      {showSendModal && <SendModal close={() => setShowSendModal(false)} />}
     </div>
   )
 }
 
-function SendModal({ wallet, close }: { wallet: WalletState, close: () => void }) {
+function SendModal({ close }: { close: () => void }) {
   const [toAddress, setToAddress] = useState("");
   const [analyzing, setAnalyzing] = useState(false);
   const [scenario, setScenario] = useState<"IDLE" | "DANGER" | "SAFE">("IDLE");
