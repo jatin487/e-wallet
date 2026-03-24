@@ -15,16 +15,26 @@ interface WalletState {
 function Welcome() {
   const navigate = useNavigate();
   return (
-    <div className="flex flex-col items-center justify-center p-8 text-center space-y-6 flex-1 h-full bg-white text-black">
-      <div className="p-4 border-2 border-black rounded-full mb-4">
-        <Shield className="w-10 h-10" strokeWidth={1.5} />
+    <div className="flex flex-col items-center justify-center p-8 text-center space-y-6 flex-1 h-full bg-white text-black relative overflow-hidden">
+      {/* Background Accent */}
+      <div className="absolute top-[-20%] left-[-20%] w-[60%] h-[60%] bg-purple-50 rounded-full blur-[100px] pointer-events-none" />
+      
+      <div className="relative z-10 w-24 h-24 bg-black rounded-3xl flex items-center justify-center shadow-2xl mb-4 border-2 border-white/20 transform hover:scale-105 transition-transform overflow-hidden">
+        <img src="/sentinel-logo.png" className="w-full h-full object-cover p-2" alt="Sentinel Logo" />
       </div>
-      <div>
-        <h1 className="text-3xl font-black tracking-tight mb-2">SentinelFi</h1>
-        <p className="text-gray-500 text-sm leading-relaxed">The smartest DeFi extension.<br/>Protect your assets from malicious smart contracts before you sign.</p>
+      
+      <div className="relative z-10">
+        <h1 className="text-4xl font-black tracking-tighter mb-2 italic">SentinelFi</h1>
+        <p className="text-gray-400 text-sm font-medium leading-relaxed max-w-[240px] mx-auto">
+          The smartest DeFi guard. Protect your assets from drainers before you sign.
+        </p>
       </div>
-      <button onClick={() => navigate('/auth')} className="w-full mt-10 py-3.5 px-4 bg-black text-white hover:bg-gray-800 rounded-lg font-semibold transition-all flex items-center justify-center gap-2 border border-black shadow">
-        Get Started <ArrowRight className="w-4 h-4" />
+
+      <button 
+        onClick={() => navigate('/auth')} 
+        className="relative z-10 w-full mt-10 py-4 px-4 bg-black text-white hover:bg-gray-800 rounded-2xl font-black transition-all flex items-center justify-center gap-2 border border-black shadow-xl"
+      >
+        Get Started <ArrowRight className="w-5 h-5" />
       </button>
     </div>
   )
@@ -56,22 +66,22 @@ function Auth({ setUser }: { setUser: (u: any) => void }) {
 
   return (
     <div className="flex flex-col items-center justify-center p-8 text-center space-y-6 flex-1 h-full bg-white text-black">
-      <div className="p-4 border border-gray-200 rounded-full shadow-sm mb-2">
+      <div className="p-4 border border-gray-100 rounded-full shadow-sm mb-2">
         <img src="https://www.svgrepo.com/show/475656/google-color.svg" className="w-8 h-8" alt="Google" />
       </div>
       <div>
-        <h2 className="text-2xl font-bold mb-2 tracking-tight">Connect Identity</h2>
-        <p className="text-gray-500 text-sm">We link your wallet using Firebase to create a secure mapping.</p>
+        <h2 className="text-2xl font-black tracking-tight mb-2">Connect Identity</h2>
+        <p className="text-gray-400 text-sm font-medium">Link your secure identity using Firebase to map your new wallet address.</p>
       </div>
       
-      {error && <p className="text-xs text-red-500 mt-2 font-medium">{error}</p>}
+      {error && <p className="text-xs text-red-500 mt-2 font-bold uppercase tracking-widest">{error}</p>}
 
       <button 
         onClick={handleAuth}
         disabled={loading}
-        className="w-full mt-8 py-3.5 px-4 bg-white text-black border-2 border-black rounded-lg font-semibold hover:bg-gray-50 transition-all flex items-center justify-center gap-3 disabled:opacity-50"
+        className="w-full mt-8 py-4 px-4 bg-white text-black border-2 border-black rounded-2xl font-black hover:bg-gray-50 transition-all flex items-center justify-center gap-3 disabled:opacity-50 shadow-sm"
       >
-        {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : "Sign in with Google"}
+        {loading ? <Loader2 className="w-5 h-5 animate-spin text-purple-600" /> : "Sign in with Google"}
       </button>
     </div>
   )
@@ -98,17 +108,19 @@ function SetupWallet({ setWalletState }: { setWalletState: (w: WalletState) => v
   return (
     <div className="flex flex-col p-6 h-full justify-center space-y-4 bg-white text-black">
       <div className="text-center mb-8">
-        <Wallet className="w-10 h-10 mx-auto mb-4" strokeWidth={1} />
-        <h2 className="text-2xl font-bold mb-2 tracking-tight">Wallet Setup</h2>
-        <p className="text-gray-500 text-sm">Choose how you want to manage your crypto identity today.</p>
+        <div className="w-16 h-16 bg-purple-50 rounded-2xl flex items-center justify-center mx-auto mb-6">
+           <Wallet className="w-8 h-8 text-purple-600" />
+        </div>
+        <h2 className="text-2xl font-black tracking-tight mb-2">Wallet Setup</h2>
+        <p className="text-gray-400 text-sm font-medium">Choose how you want to manage your crypto identity today.</p>
       </div>
-      <button onClick={generateWallet} disabled={loading} className="w-full p-5 bg-white border border-gray-200 shadow-sm rounded-xl hover:border-black transition-all text-left flex items-center gap-4 group disabled:opacity-50">
-        <div className="bg-gray-50 p-2 rounded-lg border border-gray-100 group-hover:bg-black group-hover:text-white transition-colors">
+      <button onClick={generateWallet} disabled={loading} className="w-full p-6 bg-white border border-gray-100 shadow-sm rounded-3xl hover:border-black transition-all text-left flex items-center gap-5 group disabled:opacity-50">
+        <div className="bg-gray-50 p-2.5 rounded-xl border border-gray-100 group-hover:bg-black group-hover:text-white transition-colors">
           {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Shield className="w-5 h-5" />}
         </div>
         <div>
-          <h3 className="font-semibold">Create a New Wallet</h3>
-          <p className="text-xs text-gray-500 mt-0.5">Generate a fresh 12-word recovery phrase.</p>
+          <h3 className="font-black text-lg">Create a New Wallet</h3>
+          <p className="text-xs text-gray-400 font-medium mt-0.5">Generate a fresh 12-word recovery phrase.</p>
         </div>
       </button>
     </div>
@@ -127,27 +139,29 @@ function PasswordSetup() {
   }
 
   return (
-    <div className="flex flex-col p-6 h-full justify-center space-y-4 bg-white text-black">
+    <div className="flex flex-col p-8 h-full justify-center space-y-4 bg-white text-black">
       <div className="text-center mb-6">
-        <Lock className="w-10 h-10 mx-auto text-black mb-4" strokeWidth={1} />
-        <h2 className="text-2xl font-bold mb-2 tracking-tight">Protect Wallet</h2>
-        <p className="text-gray-500 text-sm">Create a master password to encrypt your Private Keys locally.</p>
+        <div className="w-16 h-16 bg-black text-white rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-xl">
+           <Lock className="w-8 h-8" />
+        </div>
+        <h2 className="text-2xl font-black tracking-tight mb-2">Protect Device</h2>
+        <p className="text-gray-400 text-sm font-medium">Create a master password to encrypt your Private Keys locally.</p>
       </div>
       <div className="space-y-3">
         <input 
           type="password" placeholder="New Password (8+ characters)" 
           value={pw} onChange={(e) => setPw(e.target.value)}
-          className="w-full p-3.5 bg-gray-50 border border-gray-200 rounded-xl text-black font-medium outline-none focus:border-black transition-all" 
+          className="w-full p-4 bg-gray-50 border border-gray-100 rounded-2xl text-black font-bold outline-none focus:border-black transition-all" 
         />
         <input 
           type="password" placeholder="Confirm Password" 
           value={confirmPw} onChange={(e) => setConfirmPw(e.target.value)}
-          className="w-full p-3.5 bg-gray-50 border border-gray-200 rounded-xl text-black font-medium outline-none focus:border-black transition-all" 
+          className="w-full p-4 bg-gray-50 border border-gray-100 rounded-2xl text-black font-bold outline-none focus:border-black transition-all" 
         />
       </div>
       <div className="flex-1"></div>
-      <button onClick={handleSetup} className="w-full py-3.5 px-4 bg-black hover:bg-gray-800 text-white rounded-xl font-bold shadow-sm transition-all mt-4 border border-black flex items-center justify-center gap-2">
-        <Lock className="w-4 h-4" /> Secure Device
+      <button onClick={handleSetup} className="w-full py-4 px-4 bg-black hover:bg-gray-800 text-white rounded-2xl font-black shadow-xl transition-all border border-black flex items-center justify-center gap-2">
+        <Lock className="w-5 h-5" /> Secure Device
       </button>
     </div>
   )
@@ -155,31 +169,24 @@ function PasswordSetup() {
 
 function RecoveryPhrase({ walletState }: { walletState: WalletState }) {
   const navigate = useNavigate();
-  const [copied, setCopied] = useState(false);
   const words = walletState.mnemonic.split(' ');
 
-  const copyPhrase = () => {
-    navigator.clipboard.writeText(walletState.mnemonic);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  }
-
   return (
-    <div className="flex flex-col p-6 h-full bg-white text-black">
-      <div className="text-center mb-6 mt-4">
-        <h2 className="text-xl font-bold mb-1 tracking-tight">Secret Recovery Phrase</h2>
-        <p className="text-gray-500 text-sm px-2">Write down these 12 words. Do not share them with anyone.</p>
+    <div className="flex flex-col p-8 h-full bg-white text-black">
+      <div className="text-center mb-8 mt-4">
+        <h2 className="text-2xl font-black tracking-tight mb-2 leading-none text-purple-600">Recovery Phrase</h2>
+        <p className="text-gray-400 text-sm font-medium">Write down these 12 words in order. Never share them.</p>
       </div>
-      <div className="grid grid-cols-2 gap-3 mb-6">
+      <div className="grid grid-cols-2 gap-3 mb-8">
         {words.map((word, i) => (
-          <div key={i} className="bg-gray-50 rounded-lg py-2 px-3 flex gap-2 border border-gray-200 items-center">
-            <span className="text-gray-400 text-xs w-4 font-mono">{i + 1}.</span>
-            <span className="text-sm font-semibold">{word}</span>
+          <div key={i} className="bg-gray-50 rounded-xl py-3 px-4 flex gap-3 border border-gray-100 items-center">
+            <span className="text-gray-300 text-[10px] font-black w-4">{i + 1}</span>
+            <span className="text-sm font-bold tracking-tight">{word}</span>
           </div>
         ))}
       </div>
       <div className="flex-1"></div>
-      <button onClick={() => navigate('/dashboard')} className="w-full py-3.5 px-4 bg-black text-white hover:bg-gray-800 rounded-lg font-semibold shadow transition-all flex items-center justify-center gap-2">
+      <button onClick={() => navigate('/dashboard')} className="w-full py-4 px-4 bg-[#5C45FF] text-white hover:bg-[#4A38E6] rounded-2xl font-black shadow-xl transition-all flex items-center justify-center gap-2">
         I've saved it
       </button>
     </div>
@@ -201,7 +208,7 @@ function Dashboard({ user, wallet }: { user: any, wallet: WalletState }) {
         const balanceWei = await provider.getBalance(wallet.address);
         setBalance(ethers.formatEther(balanceWei).substring(0, 6));
       } catch (err) {
-        console.error("Failed to fetch balance", err);
+        console.error("Balance error", err);
       }
       setFetching(false);
     }
@@ -209,32 +216,50 @@ function Dashboard({ user, wallet }: { user: any, wallet: WalletState }) {
   }, [wallet]);
 
   return (
-    <div className="h-full flex flex-col pt-6 pb-4 px-5 bg-white text-black relative">
-      <div className="flex justify-between items-center mb-8">
+    <div className="h-full flex flex-col pt-8 pb-4 px-6 bg-white text-black relative">
+      <div className="flex justify-between items-center mb-10">
         <div className="flex items-center gap-3">
-          {user?.photoURL ? (
-            <img src={user.photoURL} alt="User" className="w-9 h-9 rounded-full border border-gray-200" />
-          ) : (
-            <div className="w-9 h-9 rounded-full bg-black flex items-center justify-center">
-              <Shield className="w-5 h-5 text-white" />
+          <div className="w-10 h-10 rounded-2xl bg-black flex items-center justify-center shadow-lg border-2 border-white/20 transform hover:scale-110 transition-transform overflow-hidden">
+             {user?.photoURL ? <img src={user.photoURL} alt="U" className="w-full h-full object-cover" /> : <Shield className="w-6 h-6 text-white" />}
+          </div>
+          <div>
+            <div className="font-black text-sm tracking-tight">{user?.displayName || "Sentinel"}</div>
+            <div className="text-[10px] text-green-600 font-black uppercase tracking-widest flex items-center gap-1">
+              <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span>
+              Sepolia
             </div>
-          )}
-          <div className="font-bold text-sm tracking-tight">{user?.displayName || "Anonymous"}</div>
+          </div>
         </div>
-      </div>
-      <div className="flex flex-col items-center mb-8">
-        <div className="text-gray-500 text-sm font-medium mb-1">Total Balance</div>
-        <div className="text-4xl font-black mb-4">{fetching ? "..." : balance} ETH</div>
-        <button className="flex items-center gap-2 bg-gray-50 border border-gray-200 py-1.5 px-3 rounded-full">
-          <span className="text-xs font-mono">{wallet?.address ? `${wallet.address.slice(0,6)}...${wallet.address.slice(-4)}` : "0x..."}</span>
+        <button className="text-gray-300 hover:text-black transition-colors bg-gray-50 p-2.5 rounded-2xl border border-gray-100">
+          <Settings className="w-5 h-5" />
         </button>
       </div>
-      <div className="flex gap-4 mb-auto">
-        <button onClick={() => setShowSendModal(true)} className="flex-1 py-3 bg-black text-white hover:bg-gray-800 rounded-xl font-semibold flex flex-col items-center gap-1">
-          <ArrowUpRight className="w-5 h-5" />
-          <span className="text-xs">Send</span>
+
+      <div className="flex flex-col items-center mb-10">
+        <div className="text-gray-300 text-xs font-black uppercase tracking-[0.2em] mb-2">Total Balance</div>
+        <div className="text-5xl font-black mb-6 tracking-tighter flex items-baseline gap-2">
+          {fetching ? <Loader2 className="w-8 h-8 animate-spin text-purple-600" /> : balance}
+          <span className="text-2xl text-gray-300 italic">ETH</span>
+        </div>
+        <button className="flex items-center gap-2 bg-gray-50 border border-gray-100 py-2 px-4 rounded-2xl">
+          <span className="text-xs font-black font-mono text-gray-500">
+             {wallet?.address ? `${wallet.address.slice(0,6)}...${wallet.address.slice(-4)}` : "0x..."}
+          </span>
+          <Copy className="w-3 h-3 text-gray-300" />
         </button>
       </div>
+
+      <div className="flex gap-4">
+        <button onClick={() => setShowSendModal(true)} className="flex-1 py-4 bg-black text-white hover:bg-gray-800 rounded-3xl font-black flex flex-col items-center gap-1 shadow-xl group">
+          <ArrowUpRight className="w-6 h-6 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+          <span className="text-xs uppercase tracking-widest">Send</span>
+        </button>
+        <button className="flex-1 py-4 bg-white text-black border-2 border-black rounded-3xl font-black flex flex-col items-center gap-1 shadow-sm hover:bg-gray-50 group">
+          <ArrowDownLeft className="w-6 h-6 group-hover:-translate-x-1 group-hover:translate-y-1 transition-transform" />
+          <span className="text-xs uppercase tracking-widest">Receive</span>
+        </button>
+      </div>
+
       {showSendModal && <SendModal wallet={wallet} close={() => setShowSendModal(false)} />}
     </div>
   )
@@ -243,14 +268,21 @@ function Dashboard({ user, wallet }: { user: any, wallet: WalletState }) {
 function SendModal({ wallet, close }: { wallet: WalletState, close: () => void }) {
   const [toAddress, setToAddress] = useState("");
   return (
-    <div className="absolute inset-0 bg-white z-50 p-6 flex flex-col h-full animate-in slide-in-from-bottom-full duration-300">
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="text-xl font-bold tracking-tight">Send ETH</h2>
-        <button onClick={close} className="text-sm font-medium text-gray-500">Cancel</button>
+    <div className="absolute inset-0 bg-white z-50 p-8 flex flex-col h-full animate-in slide-in-from-bottom-full duration-300">
+      <div className="flex justify-between items-center mb-8">
+        <h2 className="text-3xl font-black tracking-tighter">Send Assets</h2>
+        <button onClick={close} className="text-sm font-black text-gray-300 hover:text-black">Cancel</button>
       </div>
-      <input type="text" placeholder="0x..." value={toAddress} onChange={(e) => setToAddress(e.target.value)} className="w-full p-3.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-mono focus:border-black outline-none" />
+      <div className="space-y-6 flex-1">
+        <div>
+           <label className="text-[10px] font-black uppercase text-gray-300 tracking-[0.2em] mb-2 block">Recipient Address</label>
+           <input type="text" placeholder="0x..." value={toAddress} onChange={(e) => setToAddress(e.target.value)} className="w-full p-4 bg-gray-50 border border-gray-100 rounded-2xl text-[13px] font-black font-mono focus:border-black outline-none transition-all" />
+        </div>
+      </div>
       <div className="mt-auto">
-        <button onClick={close} className="w-full py-3.5 bg-black text-white rounded-xl font-bold">Submit Transaction</button>
+        <button onClick={close} className="w-full py-5 bg-[#5C45FF] text-white rounded-3xl font-black text-xl shadow-2xl hover:scale-[1.02] transition-transform">
+           Broadcasting...
+        </button>
       </div>
     </div>
   )
@@ -266,7 +298,7 @@ function ExtensionWrapper({ children }: { children: React.ReactNode }) {
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.95 }}
-        className="w-[360px] h-[600px] relative overflow-hidden bg-white border border-gray-200 shadow-2xl flex flex-col font-sans rounded-2xl"
+        className="w-[360px] h-[600px] relative overflow-hidden bg-white border border-gray-100 shadow-[0_32px_96px_-12px_rgba(0,0,0,0.1)] flex flex-col font-sans rounded-[40px]"
       >
         <AnimatePresence mode="wait">
           <motion.div
@@ -292,6 +324,7 @@ function App() {
     <ExtensionWrapper>
       <Routes>
         <Route path="/" element={<LandingPage />} />
+        <Route path="/welcome" element={<Welcome />} />
         <Route path="/auth" element={<Auth setUser={setUser} />} />
         <Route path="/setup" element={<SetupWallet setWalletState={setWallet} />} />
         <Route path="/password" element={<PasswordSetup />} />

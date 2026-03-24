@@ -10,9 +10,9 @@ export default function LandingPage() {
       {/* Navbar */}
       <nav className="fixed top-0 left-0 right-0 h-20 bg-white/80 backdrop-blur-xl z-50 flex items-center justify-between px-8 md:px-20 border-b border-gray-100">
         <div className="flex items-center gap-12">
-          <div className="flex items-center gap-3 group cursor-pointer">
-            <div className="w-10 h-10 bg-[#5C45FF] rounded-xl flex items-center justify-center shadow-lg shadow-purple-200 group-hover:rotate-12 transition-transform">
-              <Shield className="w-6 h-6 text-white" />
+          <div className="flex items-center gap-3 group cursor-pointer" onClick={() => navigate('/')}>
+            <div className="w-10 h-10 bg-black rounded-xl flex items-center justify-center shadow-lg hover:rotate-12 transition-transform overflow-hidden">
+              <img src="/sentinel-logo.png" className="w-full h-full object-cover p-1" alt="L" />
             </div>
             <span className="text-2xl font-black tracking-tighter">sentinel</span>
           </div>
@@ -42,8 +42,8 @@ export default function LandingPage() {
       <section className="pt-40 pb-20 px-8">
         <div className="max-w-7xl mx-auto">
           <motion.div 
-            initial={{ opacity: 0, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
             className="bg-[#0D0A1A] rounded-[48px] p-12 md:p-24 text-center text-white relative overflow-hidden shadow-2xl"
           >
             {/* Background Effects */}
@@ -72,47 +72,63 @@ export default function LandingPage() {
 
             <button 
               onClick={() => navigate('/welcome')}
-              className="px-10 py-5 bg-white text-black rounded-3xl font-black text-xl hover:scale-105 transition-all flex items-center gap-4 mx-auto shadow-2xl hover:shadow-white/20"
+              className="px-10 py-5 bg-white text-black rounded-3xl font-black text-xl hover:scale-105 transition-all flex items-center gap-4 mx-auto shadow-2xl hover:shadow-white/20 relative z-10"
             >
               <Download className="w-7 h-7" /> Download Sentinel
             </button>
 
-            {/* Simulated Desktop Preview */}
-            <div className="mt-20 relative h-[100px] md:h-[150px]">
-               <FloatingItem delay={0} label="Swap" className="left-[10%] top-0" />
-               <FloatingItem delay={0.3} label="Stake" className="left-[40%] top-10" />
-               <FloatingItem delay={0.6} label="Bridge" className="right-[10%] top-0" />
-            </div>
+            {/* Dashboard Mockup Image */}
+            <motion.div 
+              initial={{ opacity: 0, y: 100 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3, duration: 0.8 }}
+              className="mt-20 -mb-24 md:-mb-48 relative mx-auto max-w-4xl rounded-3xl overflow-hidden shadow-[0_50px_100px_rgba(0,0,0,0.5)] border border-white/10"
+            >
+               <img src="/sentinel-mockup.png" className="w-full h-auto" alt="Dashboard Mockup" />
+            </motion.div>
           </motion.div>
         </div>
       </section>
 
-      {/* Trust Section */}
-      <section className="py-24 px-8 max-w-7xl mx-auto text-center">
-        <h2 className="text-4xl md:text-6xl font-black mb-16 tracking-tight">
-          Controlled by you,<br />
-          <span className="text-purple-600">secured by us.</span>
-        </h2>
-        
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-          <FeatureCard 
-             title="Instant Risk Scoring" 
-             desc="Every call is analyzed against our AI-driven honeypot heuristics before you see the sign button."
-             color="bg-purple-100"
-             icon={<div className="bg-[#5C45FF] p-5 rounded-2xl text-white shadow-lg"><Shield strokeWidth={3} /></div>}
-          />
-          <FeatureCard 
-             title="Zero-Knowledge Auth" 
-             desc="Firebase identity mapping ensures your session is persistent without exposing sensitive metadata."
-             color="bg-blue-50"
-             icon={<div className="bg-blue-600 p-5 rounded-2xl text-white shadow-lg"><Zap strokeWidth={3} /></div>}
-          />
-          <FeatureCard 
-             title="Visual Warnings" 
-             desc="Stop signing blind. See exactly what assets are leaving your wallet and where they're going."
-             color="bg-gray-50"
-             icon={<div className="bg-black p-5 rounded-2xl text-white shadow-lg"><Globe strokeWidth={3} /></div>}
-          />
+      {/* Feature Section with Image */}
+      <section className="py-40 px-8 max-w-7xl mx-auto">
+        <div className="flex flex-col md:flex-row items-center gap-20">
+           <div className="flex-1 text-left">
+              <h2 className="text-4xl md:text-6xl font-black mb-8 tracking-tighter">
+                Controlled by you,<br />
+                <span className="text-purple-600 font-serif italic">secured by us.</span>
+              </h2>
+              <p className="text-gray-500 text-xl font-medium mb-10">Our real-time risk engine analyzes every contract interaction, flagging malicious patterns before they can drain your wallet.</p>
+              <button 
+                onClick={() => navigate('/welcome')}
+                className="px-8 py-4 bg-[#5C45FF] text-white rounded-2xl font-black flex items-center gap-3 hover:translate-x-2 transition-transform"
+              >
+                Start Secure Trading <ArrowRight className="w-5 h-5" />
+              </button>
+           </div>
+           
+           <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-6">
+              <ShortFeatureCard 
+                icon={<Shield className="text-purple-600" />} 
+                title="Risk Analysis" 
+                color="bg-purple-50" 
+              />
+              <ShortFeatureCard 
+                icon={<Zap className="text-blue-600" />} 
+                title="Instant Swaps" 
+                color="bg-blue-50" 
+              />
+              <ShortFeatureCard 
+                icon={<Globe className="text-green-600" />} 
+                title="Global Access" 
+                color="bg-green-50" 
+              />
+              <ShortFeatureCard 
+                icon={<Cpu className="text-orange-600" />} 
+                title="DeFi Ready" 
+                color="bg-orange-50" 
+              />
+           </div>
         </div>
       </section>
 
@@ -127,7 +143,7 @@ export default function LandingPage() {
         >
           <h2 className="text-6xl md:text-8xl font-black mb-12 tracking-tighter">
              Upgrade your <br /> 
-             sentinel <span className="text-yellow-300 italic">today.</span>
+             sentinel <span className="text-yellow-300 italic font-serif">today.</span>
           </h2>
           <button 
             onClick={() => navigate('/welcome')}
@@ -138,13 +154,13 @@ export default function LandingPage() {
         </motion.div>
       </section>
 
-      {/* Footer */}
+      {/* Real Footer */}
       <footer className="py-24 px-8 md:px-20 bg-white border-t border-gray-100">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-16">
           <div className="flex flex-col gap-6">
             <div className="flex items-center gap-2">
               <Shield className="w-8 h-8 text-[#5C45FF]" />
-              <span className="text-2xl font-black italic">sentinel</span>
+              <span className="text-2xl font-black italic tracking-tighter">sentinel</span>
             </div>
             <p className="text-gray-400 font-medium max-w-xs">The world's first smart wallet that thinks before you sign.</p>
           </div>
@@ -160,8 +176,8 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto mt-20 pt-10 border-t border-gray-50 flex flex-col md:flex-row justify-between text-gray-400 text-sm font-bold uppercase tracking-widest">
            <span>© 2026 Sentinel Labs Inc.</span>
            <div className="flex gap-8 mt-4 md:mt-0">
-             <a href="#" className="hover:text-black transition-colors underline decoration-purple-200 underline-offset-4">Privacy</a>
-             <a href="#" className="hover:text-black transition-colors underline decoration-purple-200 underline-offset-4">Terms</a>
+             <a href="#" className="hover:text-black transition-colors underline underline-offset-4">Privacy</a>
+             <a href="#" className="hover:text-black transition-colors underline underline-offset-4">Terms</a>
            </div>
         </div>
       </footer>
@@ -177,25 +193,11 @@ function NavItem({ label }: { label: string }) {
   )
 }
 
-function FloatingItem({ label, className, delay }: { label: string, className: string, delay: number }) {
+function ShortFeatureCard({ icon, title, color }: { icon: any, title: string, color: string }) {
   return (
-    <motion.div 
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay, duration: 1, repeat: Infinity, repeatType: 'reverse' }}
-      className={`absolute px-5 py-2 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 font-bold text-sm ${className}`}
-    >
-      {label}
-    </motion.div>
-  )
-}
-
-function FeatureCard({ title, desc, color, icon }: { title: string, desc: string, color: string, icon: any }) {
-  return (
-    <div className={`${color} rounded-[40px] p-12 text-left group hover:scale-[1.03] transition-all cursor-pointer shadow-sm hover:shadow-xl border border-transparent hover:border-white`}>
-      <div className="mb-8">{icon}</div>
-      <h3 className="text-3xl font-black leading-[1.1] mb-6 tracking-tight">{title}</h3>
-      <p className="text-gray-500 text-lg font-medium leading-relaxed">{desc}</p>
+    <div className={`${color} p-8 rounded-3xl flex flex-col gap-4 border border-transparent hover:border-white hover:shadow-xl transition-all cursor-pointer`}>
+       <div className="bg-white p-3 rounded-xl w-fit shadow-sm">{icon}</div>
+       <h4 className="text-xl font-black">{title}</h4>
     </div>
   )
 }
