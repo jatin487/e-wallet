@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "SentinelFi Wallet",
+  "version": "1.0",
+  "description": "Smart DeFi wallet that analyzes transactions before signing and warns users about risks.",
+  "action": {
+    "default_popup": "index.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["storage", "activeTab", "identity"],
+  "host_permissions": ["*://*/*"]
+}
