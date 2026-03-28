@@ -156,9 +156,6 @@ git push origin feature/your-feature-name
 
 ---
 
-## Built With
-
-Crafted for the **Heiuzoo Hackathon** in collaboration with **Antigravity AI**.
 
 ---
 
