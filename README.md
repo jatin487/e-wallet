@@ -6,7 +6,6 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Ethereum](https://img.shields.io/badge/Ethereum-Sepolia-627EEA?style=flat-square&logo=ethereum)
 ![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
-![Hackathon](https://img.shields.io/badge/Hackathon-Antigravity%20AI-black?style=flat-square)
 
 **Live Demo →** [heiuzoo-wallet-gaurav.vercel.app](https://heiuzoo-wallet-gaurav.vercel.app)
 
