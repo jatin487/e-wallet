@@ -1,4 +1,4 @@
-# Heiuzoo Wallet 🛡️
+# Heiuzu Wallet 🛡️
 
 > A smart DeFi wallet that intercepts malicious transactions before they drain your funds.
 
@@ -11,13 +11,8 @@
 
 ---
 
-## The Problem
 
-Every day, DeFi users lose millions to drainer contracts — phishing sites that trick wallets into signing unlimited token approvals or disguised malicious calls. Most wallets show you a transaction and ask "confirm?" with zero context. **Heiuzoo changes that.**
-
----
-
-## What is Heiuzoo?
+## What is Heiuzu
 
 Heiuzoo is a Chrome Extension wallet built for the Ethereum ecosystem that puts security first. Before any transaction is signed, Heiuzoo's risk engine analyzes behavioral patterns — flagging unlimited token approvals, suspicious contract interactions, and known drainer signatures — so users can make informed decisions rather than blind ones.
 
